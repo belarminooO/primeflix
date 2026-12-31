@@ -23,6 +23,7 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
+        <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#built-with">Built With</a></li>
         <li><a href="#features">Features</a></li>
       </ul>
@@ -40,19 +41,28 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-<div align="center">
-  <a href="./docs/media/preview.png">
-    <img src="./docs/media/preview.png" alt="PrimeFlix preview" width="900" />
-  </a>
-</div>
-
-<p align="center">
-  <a href="./docs/media/demo.mp4"><strong>Watch the video demo »</strong></a>
-</p>
-
-**PrimeFlix** is a single-page application that consumes the TMDB API to list the movies currently in theaters. Each movie has its own page with the synopsis, rating and a shortcut to search for its trailer.
+**PrimeFlix** is a single-page application to discover the movies currently in theaters. The data is real and comes from the TMDB API. Each movie has its own page with the synopsis, rating and a shortcut to search for its trailer, and the user can keep a personal list of favorites.
 
 The goal of this project was to practice React with real data: routing, asynchronous requests, loading and error states, and persistence in the browser. The interface is written in Portuguese.
+
+<div align="center">
+  <a href="./docs/media/demo.mp4"><img src="./docs/media/demo.webp" alt="PrimeFlix: movies, details and favorites" width="800"></a>
+  <br>
+  <a href="./docs/media/demo.mp4"><strong>Watch the video demo »</strong></a>
+</div>
+
+### How It Works
+
+```mermaid
+flowchart LR
+    H[Home] --> A[Axios instance]
+    M[Movie page] --> A
+    A --> T[(TMDB API)]
+    H -- select a movie --> M
+    M -- save --> L[(localStorage)]
+    L --> F[Favorites]
+    F -- details --> M
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -75,6 +85,15 @@ The goal of this project was to practice React with real data: routing, asynchro
 * **Favorites List**: Saves and removes movies using `localStorage`, preventing duplicates.
 * **Notifications**: Success and warning messages with React Toastify.
 * **Error Handling**: Dedicated 404 page, and a redirect to the home page when a movie is not found.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><img src="./docs/media/movie.png" alt="Movie details" width="390"><br><em>Movie details</em></td>
+      <td align="center"><img src="./docs/media/favorites.png" alt="Favorites" width="390"><br><em>Favorites</em></td>
+    </tr>
+  </table>
+</div>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
