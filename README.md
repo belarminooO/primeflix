@@ -152,9 +152,6 @@ flowchart LR
 3. **Watch the Trailer**: Click **Trailer** to search for it on YouTube.
 4. **Manage Favorites**: Open **Meus filmes** to view or remove saved movies.
 
-> [!NOTE]
-> This product uses the TMDB API but is not endorsed or certified by TMDB.
-
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
