@@ -1,80 +1,161 @@
-# PrimeFlix
+<a id="readme-top"></a>
 
-Aplicação React para descobrir filmes em exibição, consultar detalhes e criar uma lista pessoal de favoritos.
-
-<a href="./docs/media/preview.png">
-  <img src="./docs/media/preview.png" alt="Pré-visualização do PrimeFlix" width="900" />
-</a>
-
----
-
-## Vídeo de demonstração
-
-[▶ Abrir vídeo de demonstração](./docs/media/demo.mp4)
-
-
----
-
-## Funcionalidades
-
-- Lista filmes atualmente em cartaz através da API do TMDB.
-- Mostra título, imagem, sinopse e avaliação de cada filme.
-- Pesquisa trailers no YouTube.
-- Guarda e remove filmes da lista pessoal através de `localStorage`.
-- Mostra notificações de sucesso e de itens repetidos.
-
----
-
-## O que aprofundei
-
-- Gestão de estado e ciclo de vida de componentes com `useState` e `useEffect`.
-- Navegação entre páginas e leitura de parâmetros de rota com React Router.
-- Consumo assíncrono da API do TMDB com Axios, incluindo estados de carregamento e erro.
-- Persistência de favoritos no `localStorage`, notificações e configuração segura de variáveis de ambiente.
-
----
-
-## Tecnologias
-
+<!-- PROJECT HEADER -->
 <div align="center">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&amp;logo=react&amp;logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&amp;logo=vite&amp;logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/React%20Router-CA4245?style=for-the-badge&amp;logo=reactrouter&amp;logoColor=white" alt="React Router" />
-  <img src="https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&amp;logo=axios&amp;logoColor=white" alt="Axios" />
-  <img src="https://img.shields.io/badge/TMDB_API-01B4E4?style=for-the-badge&amp;logo=themoviedatabase&amp;logoColor=white" alt="TMDB API" />
+  <h1 align="center">PrimeFlix</h1>
+  <p align="center">
+    A React application to discover movies currently in theaters and keep a personal list of favorites.
+    <br />
+    <br />
+    <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/belarminooO/primeflix/issues">Report Bug</a>
+    &middot;
+    <a href="https://github.com/belarminooO/primeflix/issues">Request Feature</a>
+  </p>
 </div>
 
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </li>
+    <li><a href="#lessons-learned">Lessons Learned</a></li>
+    <li><a href="#getting-started">Getting Started</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
 ---
 
-## Como executar
+<!-- ABOUT THE PROJECT -->
+## About The Project
 
-```bash
-npm install
-npm run dev
-```
+<div align="center">
+  <a href="./docs/media/preview.png">
+    <img src="./docs/media/preview.png" alt="PrimeFlix preview" width="900" />
+  </a>
+</div>
+
+<p align="center">
+  <a href="./docs/media/demo.mp4"><strong>Watch the video demo »</strong></a>
+</p>
+
+**PrimeFlix** is a single-page application that consumes the TMDB API to list the movies currently in theaters. Each movie has its own page with the synopsis, rating and a shortcut to search for its trailer.
+
+The goal of this project was to practice React with real data: routing, asynchronous requests, loading and error states, and persistence in the browser. The interface is written in Portuguese.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Built With
+
+* [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+* [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+* [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+* [![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
+* [![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white)](https://axios-http.com/)
+* [![TMDB API](https://img.shields.io/badge/TMDB_API-01B4E4?style=for-the-badge&logo=themoviedatabase&logoColor=white)](https://developer.themoviedb.org/)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Features
+
+* **Now Playing**: Lists up to ten movies currently in theaters, fetched from the TMDB API.
+* **Movie Details**: Shows the backdrop, synopsis and average rating of each movie.
+* **Trailer Search**: Opens a YouTube search for the trailer of the selected movie.
+* **Favorites List**: Saves and removes movies using `localStorage`, preventing duplicates.
+* **Notifications**: Success and warning messages with React Toastify.
+* **Error Handling**: Dedicated 404 page, and a redirect to the home page when a movie is not found.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Scripts
+<!-- LESSONS LEARNED -->
+## Lessons Learned
 
-```bash
-npm run dev
-npm run build
-npm run lint
-```
+* **React Hooks**: Managing state and side effects with `useState` and `useEffect`.
+* **Client-Side Routing**: Creating static, dynamic and fallback routes with React Router.
+* **API Integration**: Requesting data with a shared Axios instance and handling loading and error states.
+* **Browser Persistence**: Storing and reading structured data with `localStorage` and `JSON`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
 
-## Contactos
+<!-- GETTING STARTED -->
+## Getting Started
 
-<a href="https://www.linkedin.com/in/belarmino-sacate-1b830037b/">
-  <img align="center" alt="LinkedIn" width="24px" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" />
-  LinkedIn Profile
-</a>
-<br>
-<br>
-<a href="mailto:belarmino.s.bs@gmail.com">
-  <img align="center" alt="Gmail" width="24px" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" />
-  belarmino.s.bs@gmail.com
-</a>
+### Prerequisites
+
+* **Node.js** and **npm** installed on your machine.
+
+### Installation & Running Locally
+
+1. **Clone the repository**:
+   ```sh
+   git clone https://github.com/belarminooO/primeflix.git
+   ```
+
+2. **Navigate to the project directory**:
+   ```sh
+   cd primeflix
+   ```
+
+3. **Install the dependencies**:
+   ```sh
+   npm install
+   ```
+
+4. **Start the development server**:
+   ```sh
+   npm run dev
+   ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- USAGE -->
+## Usage
+
+1. **Browse Movies**: Open the home page and choose a movie.
+2. **Save a Favorite**: Click **Salvar** on the movie page.
+3. **Watch the Trailer**: Click **Trailer** to search for it on YouTube.
+4. **Manage Favorites**: Open **Meus filmes** to view or remove saved movies.
+
+> [!NOTE]
+> This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- CONTACT -->
+## Contact
+
+Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
+
+Project Link: [https://github.com/belarminooO/primeflix](https://github.com/belarminooO/primeflix)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- ACKNOWLEDGMENTS -->
+## Acknowledgments
+
+* **Sujeito Programador** - For the [FullStack PRO](https://sujeitoprogramador.com/fullstackpro/) course, which guided this stage of my learning.
+* **TMDB** - For the movie data and images.
+* **React Toastify** - For the notifications.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
